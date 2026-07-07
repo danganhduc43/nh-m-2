@@ -1,0 +1,112 @@
+/* --- 1. PHÔNG CHỮ & BỐ CỤC NỀN --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+
+/* --- NỀN 1: DÒNG CHẢY DUNG NHAM --- */
+/* --- NỀN: LAVA FLOW VÀNG ÓNG --- */
+body {
+    /* Tạo dải màu gradient với tông Vàng - Cam - Nắng */
+    background: linear-gradient(-45deg, #ffc107, #ff9800, #ffecb3, #ffe082);
+    background-size: 400% 400%;
+    
+    /* Chuyển động lặp lại vĩnh viễn */
+    animation: lavaFlow 15s ease infinite;
+    
+    /* Đảm bảo nền phủ toàn bộ */
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    color: #333;
+}
+
+/* Khai báo chuyển động mượt mà cho hiệu ứng dung nham */
+@keyframes lavaFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Thanh điều hướng (Navbar) đổ bóng mềm mại */
+.navbar {
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+/* --- 2. THIẾT KẾ THẺ MÓN ĂN (FOOD CARD) - Dành cho trang Khách hàng --- */
+.food-card {
+    border-radius: 25px; /* Bo góc sâu tinh tế */
+    border: 1px solid rgba(0,0,0,0.05);
+    background: #ffffff;
+    overflow: hidden;
+    position: relative; /* Bắt buộc để giữ Badge (Còn món/Hết món) nằm đúng vị trí */
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* Hiệu ứng thẻ nổi lên và đổ bóng sâu khi di chuột vào */
+.food-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12) !important;
+}
+
+/* Ảnh món ăn bo theo viền góc trên của thẻ */
+.food-img {
+    height: 220px;
+    width: 100%;
+    object-fit: cover;
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
+}
+
+/* Badge hiển thị tình trạng món ăn */
+.badge-custom {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+    padding: 8px 16px;
+    border-radius: 30px; /* Bo tròn dạng viên thuốc */
+    font-weight: 500;
+}
+
+/* Định dạng giá tiền nổi bật */
+.price {
+    color: #dc3545;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* --- 3. BỘ LỌC & THANH TÌM KIẾM --- */
+#searchInput, #categoryFilter {
+    border-radius: 50px;
+    padding: 12px 20px;
+    border: 1px solid #e0e0e0;
+    transition: all 0.3s ease;
+}
+
+/* Hiệu ứng viền vàng phát sáng nhẹ khi click vào ô tìm kiếm */
+#searchInput:focus, #categoryFilter:focus {
+    box-shadow: 0 0 12px rgba(255,193,7,0.4);
+    border-color: #ffc107;
+    outline: none;
+}
+
+/* --- 4. CÁC NÚT BẤM (BUTTONS) --- */
+.order-btn {
+    padding: 10px 25px;
+    border-radius: 50px !important;
+    background: #ffc107;
+    border: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.order-btn:hover {
+    background: #e0a800;
+    transform: scale(1.05);
+}
+
+/* --- 5. TRẠNG THÁI LỖI (VALIDATION) - Dành cho Form Admin --- */
+/* Viền đỏ hiển thị khi dữ liệu Admin nhập vào bị trống hoặc sai định dạng */
+.is-invalid {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 5px rgba(220, 53, 69, 0.2) !important;
+}

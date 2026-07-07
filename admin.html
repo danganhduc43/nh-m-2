@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - 3 Anh Em</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css"> </head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <span class="navbar-brand fw-bold text-danger"><i class="bi bi-shield-lock-fill"></i> Khu Vực Admin</span>
+            <div>
+                <a href="3anhem.html" class="btn btn-outline-light"><i class="bi bi-house-door"></i> Về trang chủ</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Nếu đang ở Trang Admin -> Xử lý form thêm món -->
+    <section class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow p-4" style="border-radius: 20px; border: none;">
+                    <h3 class="fw-bold text-dark mb-4">
+                        <i class="bi bi-plus-circle-fill text-warning"></i> Thêm Món Ăn Mới
+                    </h3>
+                    <!-- Form thêm món ăn mới -->
+                    <form id="addFoodForm" novalidate>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tên món ăn</label>
+                            <input type="text" id="adminFoodName" class="form-control" placeholder="Ví dụ: Cơm gà xối mỡ">
+                        </div>
+                        <!-- Danh mục và Giá tiền -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Danh mục</label>
+                                <select id="adminFoodCategory" class="form-select" required>
+                                    <option value="">Đang tải danh mục...</option>
+                                </select>
+                            </div>
+                            <!-- Giá tiền -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Giá tiền (VNĐ)</label>
+                                <input type="number" id="adminFoodPrice" class="form-control" placeholder="Ví dụ: 50000">
+                            </div>
+                        </div>
+                        <!-- Đường dẫn ảnh và Mô tả -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Đường dẫn ảnh (URL)</label>
+                            <input type="text" id="adminFoodImage" class="form-control" placeholder="https://images.unsplash.com/...">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Mô tả ngắn</label>
+                            <textarea id="adminFoodDesc" class="form-control" rows="3" placeholder="Ngon giòn, đậm vị..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-warning w-100 fw-bold py-3 fs-5">
+                            <i class="bi bi-cloud-arrow-up-fill"></i> LƯU LÊN HỆ THỐNG
+                        </button>
+                    </form>
+                    // Danh sách món ăn hiện tại ở trang admin
+                    <div class="mt-5 border-top pt-4">
+                        <h4 class="fw-bold text-dark mb-4"><i class="bi bi-list-stars"></i> Danh Sách Thực Đơn Hiện Tại</h4>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Tên món</th>
+                                        <th>Danh mục</th>
+                                        <th>Giá tiền</th>
+                                        <th class="text-center">Hành động</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminFoodList"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
